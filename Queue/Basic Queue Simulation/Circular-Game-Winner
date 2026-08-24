@@ -1,0 +1,129 @@
+/*
+Problem: Find the Winner of the Circular Game
+Platform: LeetCode
+Topic: Queue
+Pattern: Basic Queue Simulation
+
+Approach:
+Add all players to the queue.
+Move the first k-1 players to the back.
+Remove the kth player.
+Repeat until one player remains.
+
+Example:
+Input: n = 5, k = 2
+Output: 3
+
+Time Complexity: O(n * k)
+Reason: For every elimination, up to k queue operations are performed.
+
+Space Complexity: O(n)
+Reason: Queue stores all n players.
+*/
+
+import java.util.Queue;
+import java.util.LinkedList;
+
+public class FindTheWinner {
+
+    public static int findTheWinner(int n, int k) {
+
+        Queue<Integer> q = new LinkedList<>();
+
+        // Add all players
+        for(int i = 1; i <= n; i++) {
+            q.offer(i);
+        }
+
+        // Eliminate players
+        while(q.size() > 1) {
+
+            int count = 1;
+
+            // Move k-1 players to the back
+            while(count < k) {
+                q.offer(q.poll());
+                count++;
+            }
+
+            // Remove kth player
+            q.poll();
+        }
+
+        return q.peek();
+    }
+
+    public static void main(String[] args) {
+
+        int n = 5;
+        int k = 2;
+
+        int winner = findTheWinner(n, k);
+
+        System.out.println("Winner: " + winner);
+    }
+}/*
+Problem: Find the Winner of the Circular Game
+Platform: LeetCode
+Topic: Queue
+Pattern: Basic Queue Simulation
+
+Approach:
+Add all players to the queue.
+Move the first k-1 players to the back.
+Remove the kth player.
+Repeat until one player remains.
+
+Example:
+Input: n = 5, k = 2
+Output: 3
+
+Time Complexity: O(n * k)
+Reason: For every elimination, up to k queue operations are performed.
+
+Space Complexity: O(n)
+Reason: Queue stores all n players.
+*/
+
+import java.util.Queue;
+import java.util.LinkedList;
+
+public class FindTheWinner {
+
+    public static int findTheWinner(int n, int k) {
+
+        Queue<Integer> q = new LinkedList<>();
+
+        // Add all players
+        for(int i = 1; i <= n; i++) {
+            q.offer(i);
+        }
+
+        // Eliminate players
+        while(q.size() > 1) {
+
+            int count = 1;
+
+            // Move k-1 players to the back
+            while(count < k) {
+                q.offer(q.poll());
+                count++;
+            }
+
+            // Remove kth player
+            q.poll();
+        }
+
+        return q.peek();
+    }
+
+    public static void main(String[] args) {
+
+        int n = 5;
+        int k = 2;
+
+        int winner = findTheWinner(n, k);
+
+        System.out.println("Winner: " + winner);
+    }
+}
